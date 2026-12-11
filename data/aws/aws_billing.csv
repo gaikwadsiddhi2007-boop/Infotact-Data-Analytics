@@ -1,0 +1,7 @@
+
+UsageStartDate,Service,UsageType,UnblendedCost
+2026-12-10,Amazon EC2,Compute,120.50
+2026-12-10,Amazon S3,Storage,45.25
+2026-12-11,Amazon RDS,Database,80.00
+2026-12-11,Amazon EC2,Compute,95.00
+2026-12-11,Amazon S3,Storage,30.00

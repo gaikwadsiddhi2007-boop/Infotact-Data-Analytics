@@ -1,0 +1,7 @@
+
+Date,ServiceName,MeterCategory,Cost
+2026-12-10,Virtual Machines,Compute,110.00
+2026-12-10,Blob Storage,Storage,35.50
+2026-12-11,Azure SQL,Database,75.00
+2026-12-11,Virtual Machines,Compute,90.00
+2026-12-11,Blob Storage,Storage,25.00
