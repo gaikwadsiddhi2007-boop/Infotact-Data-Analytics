@@ -2,51 +2,90 @@
 import pandas as pd
 from pathlib import Path
 
-# Locate project folder
+# Locate project directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Read combined billing data
+# Locate billing dataset
 file_path = BASE_DIR / "output" / "combined_billing.parquet"
-billing = pd.read_parquet(file_path)
 
-print("\nFINOPSFLOW - DATA QUALITY REPORT")
-print("=" * 40)
+print("\nFINOPSFLOW - DATA QUALITY VALIDATION")
+print("=" * 45)
 
-# 1. Check required columns
-required_columns = [
-    "date", "service", "category",
-    "cost", "cloud_provider"
-]
+try:
+    # Check whether file exists
+    if not file_path.exists():
+        raise FileNotFoundError("Billing Parquet file not found!")
 
-missing_columns = [
-    col for col in required_columns
-    if col not in billing.columns
-]
+    # Load billing data
+    billing = pd.read_parquet(file_path)
 
-print("\n1. Required column check:")
-print("PASS" if not missing_columns else f"FAIL: {missing_columns}")
+    print("\nFile loaded successfully!")
 
-# 2. Check missing values
-print("\n2. Missing values:")
-print(billing[required_columns].isnull().sum())
+    # Check required columns
+    required_columns = [
+        "date", "service", "category",
+        "cost", "cloud_provider"
+    ]
 
-# 3. Check invalid dates
-print("\n3. Invalid dates:")
-print(pd.to_datetime(
-    billing["date"], errors="coerce"
-).isnull().sum())
+    missing_columns = [
+        col for col in required_columns
+        if col not in billing.columns
+    ]
 
-# 4. Check negative costs
-print("\n4. Negative cost records:")
-print((billing["cost"] < 0).sum())
+    if missing_columns:
+        raise ValueError(
+            f"Missing required columns: {missing_columns}"
+        )
 
-# 5. Check duplicate records
-print("\n5. Duplicate records:")
-print(billing.duplicated().sum())
+    print("\n1. Required columns: PASS")
 
-# 6. Dataset summary
-print("\n6. Dataset summary:")
-print("Total records:", len(billing))
-print("Total cost:", round(billing["cost"].sum(), 2))
+    # Check missing values
+    missing_values = billing[required_columns].isnull().sum()
 
-print("\nData quality validation completed!")
+    print("\n2. Missing values:")
+    print(missing_values)
+
+    # Check and convert dates
+    billing["date"] = pd.to_datetime(
+        billing["date"], errors="coerce"
+    )
+
+    invalid_dates = billing["date"].isnull().sum()
+
+    print("\n3. Invalid dates:", invalid_dates)
+
+    # Check numeric costs
+    billing["cost"] = pd.to_numeric(
+        billing["cost"], errors="coerce"
+    )
+
+    invalid_costs = billing["cost"].isnull().sum()
+
+    print("\n4. Invalid cost values:", invalid_costs)
+
+    # Check negative costs
+    negative_costs = (billing["cost"] < 0).sum()
+
+    print("\n5. Negative costs:", negative_costs)
+
+    # Check duplicate records
+    duplicates = billing.duplicated().sum()
+
+    print("\n6. Duplicate records:", duplicates)
+
+    # Final summary
+    print("\nDATASET SUMMARY")
+    print("-" * 30)
+    print("Total records:", len(billing))
+    print("Total cost:", round(billing["cost"].sum(), 2))
+
+    print("\nValidation process completed!")
+
+except FileNotFoundError as error:
+    print("\nERROR:", error)
+
+except ValueError as error:
+    print("\nVALIDATION ERROR:", error)
+
+except Exception as error:
+    print("\nUNEXPECTED ERROR:", error)
