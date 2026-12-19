@@ -1,0 +1,7 @@
+cloud_provider,service,total_cost,cost_percentage
+AWS,Amazon EC2,215.5,30.51
+Azure,Virtual Machines,200.0,28.32
+AWS,Amazon RDS,80.0,11.33
+AWS,Amazon S3,75.25,10.65
+Azure,Azure SQL,75.0,10.62
+Azure,Blob Storage,60.5,8.57

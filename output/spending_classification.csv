@@ -1,0 +1,7 @@
+cloud_provider,service,total_cost,spending_status
+AWS,Amazon EC2,215.5,High Spending
+Azure,Virtual Machines,200.0,High Spending
+AWS,Amazon RDS,80.0,Normal Spending
+AWS,Amazon S3,75.25,Normal Spending
+Azure,Azure SQL,75.0,Normal Spending
+Azure,Blob Storage,60.5,Normal Spending

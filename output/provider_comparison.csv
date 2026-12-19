@@ -1,0 +1,7 @@
+service,aws_cost,azure_cost
+Amazon EC2,215.5,0.0
+Amazon RDS,80.0,0.0
+Amazon S3,75.25,0.0
+Azure SQL,0.0,75.0
+Blob Storage,0.0,60.5
+Virtual Machines,0.0,200.0
