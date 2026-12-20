@@ -1,0 +1,6 @@
+FINOPSFLOW - CLOUD SPENDING INSIGHTS
+Total cloud spending: 706.25
+Highest spending provider: AWS
+Most expensive service: Amazon EC2
+Highest spending category: Compute
+Average daily spending: 353.13
