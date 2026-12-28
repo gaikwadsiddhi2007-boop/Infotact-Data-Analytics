@@ -1,0 +1,44 @@
+
+version: 2
+
+models:
+  - name: stg_cloud_billing
+    description: "Standardized AWS and Azure billing records."
+    columns:
+      - name: billing_date
+        tests:
+          - not_null
+
+      - name: provider_name
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AWS', 'Azure']
+
+      - name: service_name
+        tests:
+          - not_null
+
+      - name: service_category
+        tests:
+          - not_null
+
+      - name: effective_cost
+        tests:
+          - not_null
+
+  - name: mart_cloud_cost_summary
+    description: "Aggregated cloud spending by date, provider and service."
+    columns:
+      - name: billing_date
+        tests:
+          - not_null
+
+      - name: provider_name
+        tests:
+          - not_null
+
+      - name: total_cost
+        tests:
+          - not_null

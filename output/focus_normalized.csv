@@ -1,0 +1,11 @@
+ChargePeriodStart,ServiceName,ServiceCategory,EffectiveCost,ProviderName,SourceCostField
+2026-12-10,Amazon EC2,Compute,120.5,AWS,UnblendedCost
+2026-12-10,Amazon S3,Storage,45.25,AWS,UnblendedCost
+2026-12-11,Amazon RDS,Database,80.0,AWS,UnblendedCost
+2026-12-11,Amazon EC2,Compute,95.0,AWS,UnblendedCost
+2026-12-11,Amazon S3,Storage,30.0,AWS,UnblendedCost
+2026-12-10,Virtual Machines,Compute,110.0,Azure,Cost
+2026-12-10,Blob Storage,Storage,35.5,Azure,Cost
+2026-12-11,Azure SQL,Database,75.0,Azure,Cost
+2026-12-11,Virtual Machines,Compute,90.0,Azure,Cost
+2026-12-11,Blob Storage,Storage,25.0,Azure,Cost
