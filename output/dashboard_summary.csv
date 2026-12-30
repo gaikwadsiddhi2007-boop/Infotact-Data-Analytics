@@ -1,0 +1,11 @@
+billing_date,provider_name,service_category,total_cost,total_records,average_cost,highest_cost
+2026-12-10,AWS,Compute,120.5,1,120.5,120.5
+2026-12-10,AWS,Storage,45.25,1,45.25,45.25
+2026-12-10,Azure,Compute,110.0,1,110.0,110.0
+2026-12-10,Azure,Storage,35.5,1,35.5,35.5
+2026-12-11,AWS,Compute,95.0,1,95.0,95.0
+2026-12-11,AWS,Database,80.0,1,80.0,80.0
+2026-12-11,AWS,Storage,30.0,1,30.0,30.0
+2026-12-11,Azure,Compute,90.0,1,90.0,90.0
+2026-12-11,Azure,Database,75.0,1,75.0,75.0
+2026-12-11,Azure,Storage,25.0,1,25.0,25.0
