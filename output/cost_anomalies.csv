@@ -1,0 +1,11 @@
+billing_date,provider_name,service_name,service_category,effective_cost,average_cost,standard_deviation,anomaly_status
+2026-12-10,AWS,Amazon EC2,Compute,120.5,70.625,32.74775755681601,Normal
+2026-12-10,Azure,Virtual Machines,Compute,110.0,70.625,32.74775755681601,Normal
+2026-12-11,AWS,Amazon EC2,Compute,95.0,70.625,32.74775755681601,Normal
+2026-12-11,Azure,Virtual Machines,Compute,90.0,70.625,32.74775755681601,Normal
+2026-12-11,AWS,Amazon RDS,Database,80.0,70.625,32.74775755681601,Normal
+2026-12-11,Azure,Azure SQL,Database,75.0,70.625,32.74775755681601,Normal
+2026-12-10,AWS,Amazon S3,Storage,45.25,70.625,32.74775755681601,Normal
+2026-12-10,Azure,Blob Storage,Storage,35.5,70.625,32.74775755681601,Normal
+2026-12-11,AWS,Amazon S3,Storage,30.0,70.625,32.74775755681601,Normal
+2026-12-11,Azure,Blob Storage,Storage,25.0,70.625,32.74775755681601,Normal
